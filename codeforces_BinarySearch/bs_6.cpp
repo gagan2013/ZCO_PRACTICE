@@ -2,11 +2,12 @@
 using namespace std;
 
 #define ll long long int
+#define For(n) for(int i = 0;i < n;i++)
 
 bool check(ll mid,vector<ll>pa,vector<ll>pb,ll n)
 {
     ll x=(mid+n)-(mid+n)/4;
-    ll sum_a=(min(n,mid)*100)+pa[max(0LL,x-mid)];
+    ll sum_a=(min(x,mid)*100)+pa[max(0LL,x-mid)];
     ll sum_b=pb[min(n,x)];
 
     return sum_a>=sum_b;
@@ -34,23 +35,24 @@ int main()
         ll n;
         cin>>n;
         vector<ll> a(n),b(n),pa(n),pb(n);
-        for(int i=0;i<n;i++)
-        {
+        For(n){
             cin>>a[i];
         }
-        for(int i=0;i<n;i++)
+        For(n)
         {
             cin>>b[i];
         }
-        pa[0]=a[0];
-        pb[0]=b[0];
+        pa[0]=0;
+        pa[1]=a[0];
+        pb[0]=0;
+        pb[1]=b[0];
         sort(a.begin(),a.end(),greater<int>());
         sort(b.begin(),b.end(),greater<int>());
-        for(int i=1;i<n;i++)
+        for (int i = 2; i < n; i++)
         {
             pa[i]=pa[i-1]+a[i];
         }
-        for (int i = 1; i < n; i++)
+        for (int i = 2; i < n; i++)
         {
             pb[i]=pb[i-1]+b[i];
         }
