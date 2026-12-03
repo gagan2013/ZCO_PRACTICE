@@ -54,8 +54,6 @@ template <class T> void _print(multiset <T> v) {cerr << "[ "; for (T i : v) {_pr
 template <class T, class V> void _print(map <T, V> v) {cerr << "[ "; for (auto i : v) {_print(i); cerr << " ";} cerr << "]";}
 
 // --- CORE LOGIC ---
-#include <bits/stdc++.h>
-using namespace std;
 
 #define ll long long int
 
@@ -69,20 +67,23 @@ bool check(ll mid,ll k)
         ll p = k/10;
         k -= p;
     }
-    while(k!=0)
-    {
-        k -= mid;
-        cnt+=mid;
+    if(k<=10){
+        while(k>0)
+        {
+            k -= mid;
+            cnt+=mid;
+        }
     }
-    if(cnt>=s/2)
+    if(cnt>s/2)
         return true;
     return false;
+    debug(cnt);
 }
 void solve()
 {
     ll k;
     cin>>k;
-    ll l=0,r=k;
+    ll l=1,r=k;
     while(l<r)
     {
         ll mid = l + (r - l)/2;
