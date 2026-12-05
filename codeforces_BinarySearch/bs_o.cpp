@@ -57,27 +57,20 @@ template <class T, class V> void _print(map <T, V> v) {cerr << "[ "; for (auto i
 
 #define ll long long int
 
-bool check(ll mid,ll k)
-{
-    ll cnt=0;
-    ll s = k;
-    while(k!=0 && k>10)
-    {   k -= mid;
-        cnt+=mid;
-        ll p = k/10;
-        k -= p;
-    }
-    if(k<=10){
-        while(k>0)
-        {
-            k -= mid;
-            cnt+=mid;
+bool check(ll mid , ll n){
+
+    ll c = n;
+    ll v = 0 , p  = 0;
+    while(n > 0 && n > 10){
+        n -= mid;
+        v += mid;
+        if(n >= 10){
+            p  = n/10;
+            n -= p ;
         }
     }
-    if(cnt>s/2)
-        return true;
-    return false;
-    debug(cnt);
+    v += n;
+    return (v*2 >= c);
 }
 void solve()
 {
@@ -96,5 +89,8 @@ void solve()
 }
 int main() 
 {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
     solve();
 }

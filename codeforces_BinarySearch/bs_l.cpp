@@ -58,7 +58,7 @@ bool check(vector<ll>&v , int mid)
 {
     ll k = (int)v.size();
     ll cnt=0;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {   
         if(cnt>=k)
             return true;
         ll s = v[cnt];

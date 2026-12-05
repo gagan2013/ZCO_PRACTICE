@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-using namespace std;
+using namespace std;    
 
 // --- TYPE ALIASES ---
 using ll = long long;
