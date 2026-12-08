@@ -33,7 +33,7 @@ void solve() {
         }
         else if(pre[i]==suf[j])
         {
-            cnt = (i + n - j);
+            cnt += (i + n - j);
             ans = max( ans , cnt);
         }
         else
@@ -41,13 +41,14 @@ void solve() {
             i++;
             cnt++;
         }
-        i = j ;
+        i = j;
     }
     cout<<ans<<endl;
 }
 int main() {
     ios_base::sync_with_stdio(false); 
     cin.tie(NULL);
+
     ll t; cin >> t;
     while(t--) {
        solve();

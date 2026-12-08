@@ -8,46 +8,46 @@ void solve() {
     for(ll i = 0; i < n; i++) {
        cin >> v[i];
     }
-    unordered_set<ll> st;
+    unordered_set<ll> s;
     for (auto c : v) {
-        st.insert(c);
-        // cout<<c<<" ";
+        s.insert(c);
     }
-    // cout<<endl;
     v.clear();
-    for (auto c : st) {
+    for (auto c : s) {
         v.push_back(c);
     }
-    sort(v.begin(),v.end());
-    // for (int i = 0; i < v.size(); i++) {
-    //     cout<<v[i]<<" ";
-    // }
-    // cout<<endl;
-    ll l = 0;
-    ll cnt = 0 ; 
-    for( ll i = 0 ;i < n - 1 ; i++)
-    {
-        ll r = l;
-        while(r < n-1 && v[r] > v[r+1])
-            r++;
-        bool left = (l == 0) || (v[l-1]>v[l]);
-        bool right = (r == n-1) || (v[r]<v[r+1]);
-        if(left && right)
-            cnt++;   
-        l = r + 1 ;
-    }
     if(n==1)
-        cout<<"yes\n";
-    else if(n>1 && cnt == 1)
-        cout<<"yes\n";
+        cout<<"Yes\n";
     else
-        cout<<"no\n";
-
+    {
+        ll cnt = 0 ;
+        for (ll i = 0; i < n; i++) {
+            if(i==0)
+            {
+                if(v[i]<v[i+1])
+                    cnt++;
+            }
+            else if(i==n-1)
+            {
+                if(v[i-1]>v[i])
+                    cnt++;
+            }
+            else
+            {
+                if(v[i-1]>v[i] && v[i]<v[i+1])
+                    cnt++;
+            }
+        }
+        if(cnt==1)
+            cout<<"Yes\n";
+        else
+            cout<<"No\n";
+    }
 }
 int main() {
     ios_base::sync_with_stdio(false); 
     cin.tie(NULL);
-
+    
     ll t; cin >> t;
     while(t--) {
        solve();
