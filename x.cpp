@@ -1,44 +1,37 @@
 #include <bits/stdc++.h>
 using namespace std;
-
 #define ll long long int
-
-
-ll bs(ll n, ll c, vector<ll>& v)
-{
-    ll sum = 0;
-    ll sq = 0;
+void solve() {
+    ll n ,q ;
+    cin>>n>>q;
+    vector<ll> a(n);
+    vector<ll> b(n);
     for (int i = 0; i < n; i++) {
-        sum += v[i];
-        sq += v[i] * v[i];
+        cin>>a[i];
     }
-    
-    ll l = 1, r = sqrt(2e18/(4*n)), ans = 1;
-    while (l <= r) {
-        ll w = l + (r - l) / 2;
-        ll v=((4 * n) * (w * w) + (4 * sum * w) + sq);
-        if (v >= c) 
-        {
-            ans = w;
-            r = w - 1;
-        } 
-        else 
-            l = w + 1;
+    for (int i = 0; i < n; i++) {
+        cin>>b[i];
     }
-    return ans;
+    ll cnt = 0;
+    for (int i = 0; i < n; i++) {
+        cnt+=a[i];
+    }
+    ll cnt1 = cnt;
+    ll cnt2 = cnt;
+    for (int i = n - 1; i >= 0; i--) {
+        cnt1 += b[i] - a[i];
+        cnt2 = min(cnt2,cnt1);
+    }
+    cout<<cnt2<<endl;
 }
-int main() 
-{
-    int t;
-    cin>>t;
-    while(t--)
-    {
-        ll n,c;
-        cin>>n>>c;
-        vector<ll> v(n);
-        for (int i = 0; i < n; i++) {
-            cin>>v[i];
-        }
-        cout<<bs(n,c,v)<<endl;
-    }
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    #ifndef ONLINE_JUDGE
+        // freopen("input.txt", "r", stdin);
+        // freopen("output.txt", "w", stdout);
+    #endif
+        solve();
 }
